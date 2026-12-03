@@ -68,6 +68,20 @@ public class Maze {
         
     }
 
+    // O(n^2)! Ewwwwww!
+    public int[] findStart() {
+        int[] start = new int[2];
+        for (int i = 0; i < grid.length; i++) {
+            for (int j = 0; j < grid[0].length; j++) {
+                if (grid[i][j] == 'S') {
+                    start[0] = j;
+                    start[1] = i;
+                }
+            }
+        }
+        return start;
+    }
+
     // A simple accessor method
     public char[][] getGrid() {
         return grid;

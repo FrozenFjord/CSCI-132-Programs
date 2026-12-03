@@ -10,7 +10,8 @@ public class MazeSolver {
     public MazeSolver(int mazeNumber) {
         Maze maze = new Maze(mazeNumber);
         System.out.println(maze);
-        run(maze, new Move(0, maze.getGrid().length - 2));
+        int[] start = maze.findStart();
+        run(maze, new Move(start[0], start[1]));
         System.out.println(maze);
     }
 
@@ -22,33 +23,26 @@ public class MazeSolver {
     // Move along now
     // ...Okay, maybe a little bit. But not much. I promise.
     // I print the maze when it finds the exit, so you can see for yourself.
-    public void run (Maze maze, Move move) {
+    // BREAKING: I fixed it. woo. yay. wowza.
+    public boolean run (Maze maze, Move move) {
         char[][] grid = maze.getGrid();
+        int x = move.getX();
+        int y = move.getY();
 
-        if (grid[move.getY()][move.getX()] == 'F') {
-            System.out.println("Exit found at: " + move);
-            System.out.println(maze); // Aforementioned maze print
-            return;
+        if (grid[y][x] == 'F') {
+            return true;
         }
 
-        grid[move.getY()][move.getX()] = '.';
+        grid[y][x] = '.';
+        
+        Move[] moves = {move.testUp(), move.testRight(), move.testDown(), move.testLeft()};
 
-        Move newMove;
+        // I love lazy variable names.
+        for (Move mooove : moves) {
+            if (isValidMove(grid, mooove) && run(maze, mooove)) return true;
+        }
 
-        // Each if statement recursively calls the method with a a new Move object in the tested direction
-        // (see Move class for specifics)
-        newMove = move.testUp();
-        if (isValidMove(grid, newMove)) run(maze, newMove);
-
-        newMove = move.testRight();
-        if (isValidMove(grid, newMove)) run(maze, newMove);
-
-        newMove = move.testDown();
-        if (isValidMove(grid, newMove)) run(maze, newMove);
-
-        newMove = move.testLeft();
-        if (isValidMove(grid, newMove)) run(maze, newMove);
-
+        return false;
     }
 
     // Checks whether a given move is valid on the gridspace
@@ -71,6 +65,10 @@ public class MazeSolver {
 
     public static void main(String[] args) {
         // Feel free to edit the parameter to test the mazes. 
-        MazeSolver solver = new MazeSolver(1);
+        // MazeSolver solver = new MazeSolver(1);
+
+        for (int i = 0; i < 5; i ++) {
+            MazeSolver solver = new MazeSolver(i + 1);
+        }
     }
 }
